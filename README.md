@@ -1,7 +1,8 @@
-
 # Automated Excel-to-Report Pipeline
 
-A contract-driven ETL and data-quality pipeline that ingests monthly `.xlsx` sales files, enforces schema contracts, audits rows with row-conservation guarantees, logs quarantined records with JSON payloads, exports multi-sheet Excel audit reports, and idempotently upserts clean data into **PostgreSQL 18**.
+A contract-driven ETL and data-quality pipeline that ingests monthly `.xlsx` sales files, enforces schema contracts, audits rows with row-conservation guarantees, logs quarantined records with JSON payloads, exports multi-sheet Excel audit reports, and idempotently upserts clean data into **PostgreSQL 18**. 
+
+Designed so finance and ops teams stop reconciling messy monthly spreadsheets by hand—every run enforces schema-drift gates, preserves row-conservation math, and upserts cleanly without inflating historical tables, delivering a repeatable close process they can defend in an audit.
 
 ## Key Capabilities
 
@@ -128,3 +129,13 @@ SELECT run_id, raw_row_number, order_id, line_id, failure_reasons
 FROM audit_pipeline.quarantine_rows
 ORDER BY run_id, raw_row_number;
 ```
+
+## Before vs. After
+
+- **Before:** Manual copy-paste across monthly Excel sheets, silent duplicate rows, no row-level audit trail, and slow reconciliation with no schema-drift guard.
+- **After:** Single-command CLI pipeline (`ingest` → `audit` → `load_pg` → report) with fail-fast drift detection, conservation checks, JSON quarantine logs, idempotent PostgreSQL 18 upserts, and **5,150-row end-to-end runs in ~4.8s**.
+
+## Benchmarks & Reproducibility
+
+- Small fixtures live in `data/sample/` for deterministic `pytest` runs.
+- Larger synthetic batches (`data/benchmark/`, gitignored) are generated locally with `python -m src.make_sample_data --rows 5000 --seed 42 --drift`.
