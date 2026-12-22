@@ -1,0 +1,7 @@
+.venv/
+.env
+data/raw/*
+!data/raw/.gitkeep
+__pycache__/
+*.pyc
+~$*.xlsx

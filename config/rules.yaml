@@ -1,0 +1,34 @@
+﻿dataset:
+  name: monthly_sales_lines
+  primary_key:
+    - order_id
+    - line_id
+  required_columns:
+    - order_id
+    - line_id
+    - order_date
+    - customer_region
+    - category
+    - quantity
+    - unit_price
+    - currency
+
+quarantine_rules:
+  non_null:
+    - order_id
+    - line_id
+    - order_date
+  positive_numeric:
+    - quantity
+    - unit_price
+  allowed_currencies:
+    - INR
+    - USD
+    - EUR
+  date_bounds:
+    min: "2023-01-01"
+    max: "2027-12-31"
+
+drift_thresholds:
+  max_quarantine_rate_pct: 15.0
+  max_null_rate_delta_pct: 5.0
